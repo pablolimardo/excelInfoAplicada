@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción a Excel · Informática Aplicada 2°2°</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e27;
+  --surface: #141b3d;
+  --surface-2: #1e2749;
+  --primary: #10b981;
+  --primary-dim: #065f46;
+  --text: #e8edf5;
+  --text-dim: #9ca3b8;
+  --accent: #fbbf24;
+  --success: #34d399;
+  --warning: #fbbf24;
+}
+
+[data-theme="light"] {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --primary: #059669;
+  --primary-dim: #a7f3d0;
+  --text: #212529;
+  --text-dim: #868e96;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary-dim), var(--primary));
+  padding: 40px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+}
+
+h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  color: rgba(255,255,255,0.9);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.icon-excel {
+  font-size: 3em;
+  margin-bottom: 15px;
+}
+
+.section {
+  background: var(--surface);
+  padding: 35px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  border: 1px solid var(--surface-2);
+}
+
+.section-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intro-box {
+  background: var(--surface-2);
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  margin: 20px 0;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.card {
+  background: var(--surface-2);
+  padding: 25px;
+  border-radius: 12px;
+  border: 2px solid var(--primary-dim);
+  transition: all 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
+}
+
+.card-title {
+  font-size: 1.3em;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card li {
+  padding: 8px 0 8px 24px;
+  position: relative;
+  color: var(--text-dim);
+}
+
+.card li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.excel-grid {
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 25px 0;
+  overflow-x: auto;
+}
+
+.excel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  min-width: 600px;
+}
+
+.excel-table th {
+  background: var(--primary);
+  color: white;
+  padding: 12px;
+  border: 2px solid var(--primary-dim);
+  font-weight: 600;
+  text-align: center;
+}
+
+.excel-table td {
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px;
+  border: 1px solid var(--surface-2);
+  text-align: center;
+}
+
+.excel-table tr:hover td {
+  background: var(--surface-2);
+}
+
+.formula-box {
+  background: var(--surface-2);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-left: 4px solid var(--accent);
+}
+
+.formula-title {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formula {
+  background: var(--bg);
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1em;
+  color: var(--success);
+  margin: 10px 0;
+  border: 1px dashed var(--primary-dim);
+}
+
+.ejemplo {
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.ejemplo-titulo {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.analogy {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+  padding: 25px;
+  border-radius: 12px;
+  margin: 25px 0;
+  border: 2px solid var(--accent);
+}
+
+.analogy-title {
+  font-size: 1.3em;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glosario {
+  background: var(--surface-2);
+  padding: 25px;
+  border-radius: 12px;
+  margin: 25px 0;
+}
+
+.glosario-item {
+  padding: 15px;
+  border-bottom: 1px solid var(--bg);
+}
+
+.glosario-item:last-child {
+  border-bottom: none;
+}
+
+.glosario-term {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1em;
+  margin-bottom: 8px;
+}
+
+.glosario-def {
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--surface);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.highlight {
+  background: rgba(16, 185, 129, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.tip {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(52, 211, 153, 0.05));
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-left: 4px solid var(--success);
+}
+
+.tip-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--success);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 25px;
+  background: var(--surface);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+  body { padding: 10px; }
+  h1 { font-size: 1.8em; }
+  .section { padding: 20px; }
+  .nav { position: static; margin-bottom: 20px; flex-wrap: wrap; }
+  .excel-grid { padding: 10px; }
+}
+
+@media print {
+  body { background: white; color: black; }
+  .nav { display: none; }
+  .section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="nav-btn theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Claro</button>
+  <button class="nav-btn" onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<div class="container">
+
+<header>
+  <div class="icon-excel">📊</div>
+  <h1>Introducción a Microsoft Excel</h1>
+  <div class="subtitle">Material de Estudio · Informática Aplicada 2°2°</div>
+</header>
+
+<!-- QUÉ ES EXCEL -->
+<div class="section">
+  <div class="section-title">📊 ¿Qué es Excel?</div>
+  
+  <div class="intro-box">
+    <strong>Microsoft Excel</strong> es un programa para trabajar con <span class="highlight">hojas de cálculo</span>. Una hoja de cálculo es como una tabla gigante donde podés organizar datos, hacer cálculos automáticos y crear gráficos.
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-title">💡 Analogía: Excel es como...</div>
+    <p style="color: var(--text-dim); line-height: 1.8;">
+      Imaginate una <strong>planilla cuadriculada gigante</strong> (como las de matemática, pero mucho más grande). Cada cuadradito puede tener un número, un texto, o una fórmula que hace cálculos automáticamente. Es como tener una <strong>calculadora superinteligente</strong> que además guarda todo ordenado en tablas.
+    </p>
+  </div>
+</div>
+
+<!-- PARA QUÉ SIRVE -->
+<div class="section">
+  <div class="section-title">🎯 ¿Para qué sirve Excel?</div>
+  
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔧 En ACPI usarías Excel para:</div>
+      <ul>
+        <li>Registrar mediciones de sensores (temperatura, presión, caudal)</li>
+        <li>Calcular promedios de datos de un sistema</li>
+        <li>Hacer tablas de componentes electrónicos y sus precios</li>
+        <li>Graficar el comportamiento de un proceso industrial</li>
+        <li>Calcular consumos de energía</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏗️ En MMO usarías Excel para:</div>
+      <ul>
+        <li>Calcular presupuestos de materiales de construcción</li>
+        <li>Hacer planillas de avance de obra</li>
+        <li>Calcular cantidades de cemento, arena, ladrillos</li>
+        <li>Llevar control de gastos de un proyecto</li>
+        <li>Calcular superficies y volúmenes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ELEMENTOS BÁSICOS -->
+<div class="section">
+  <div class="section-title">🧩 Elementos Básicos de Excel</div>
+
+  <div class="glosario">
+    <div class="glosario-item">
+      <div class="glosario-term">📦 Celda</div>
+      <div class="glosario-def">
+        Es cada <strong>cuadradito</strong> de la planilla. Cada celda tiene una <strong>dirección única</strong> formada por la letra de la columna y el número de la fila. Ejemplo: <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">A1</code>, <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">B5</code>, <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">C10</code>.
+      </div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">📏 Fila</div>
+      <div class="glosario-def">
+        Es una línea <strong>horizontal</strong> de celdas. Las filas se identifican con <strong>números</strong> (1, 2, 3, 4...). Una planilla de Excel tiene más de 1 millón de filas.
+      </div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">📐 Columna</div>
+      <div class="glosario-def">
+        Es una línea <strong>vertical</strong> de celdas. Las columnas se identifican con <strong>letras</strong> (A, B, C, D... Z, AA, AB...). Excel tiene 16.384 columnas.
+      </div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">📄 Hoja</div>
+      <div class="glosario-def">
+        Una hoja es una <strong>planilla completa</strong> con todas sus filas y columnas. Un archivo de Excel puede tener <strong>varias hojas</strong> (como las páginas de un cuaderno). Se ven en pestañas abajo: Hoja1, Hoja2, Hoja3...
+      </div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">💾 Libro</div>
+      <div class="glosario-def">
+        Es el <strong>archivo completo</strong> de Excel (extensión .xlsx). Un libro contiene una o más hojas. Es como el cuaderno completo que puede tener varias páginas (hojas).
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA VISUAL -->
+  <div class="ejemplo">
+    <div class="ejemplo-titulo">👀 Así se ve una planilla de Excel:</div>
+    <div class="excel-grid">
+      <table class="excel-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>1</th>
+            <td>Fecha</td>
+            <td>Sensor</td>
+            <td>Temperatura</td>
+            <td>Humedad</td>
+          </tr>
+          <tr>
+            <th>2</th>
+            <td>01/06/2026</td>
+            <td>DHT22</td>
+            <td>22.5</td>
+            <td>65</td>
+          </tr>
+          <tr>
+            <th>3</th>
+            <td>02/06/2026</td>
+            <td>DHT22</td>
+            <td>23.1</td>
+            <td>63</td>
+          </tr>
+          <tr>
+            <th>4</th>
+            <td>03/06/2026</td>
+            <td>DHT22</td>
+            <td>21.8</td>
+            <td>68</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 15px; color: var(--text-dim); text-align: center;">
+      ☝️ La celda <strong>C2</strong> contiene el valor <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">22.5</code><br>
+      La celda <strong>B1</strong> contiene el texto <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">Sensor</code>
+    </p>
+  </div>
+</div>
+
+<!-- FÓRMULAS -->
+<div class="section">
+  <div class="section-title">🧮 Fórmulas en Excel</div>
+
+  <div class="intro-box">
+    Lo más poderoso de Excel son las <span class="highlight">fórmulas</span>. Una fórmula es una instrucción que le das a Excel para que <strong>haga cálculos automáticamente</strong>.
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">💡 Regla de Oro</div>
+    <p style="color: var(--text-dim);">
+      Toda fórmula en Excel <strong>empieza con el signo igual</strong> (<code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">=</code>). Si escribís <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">=</code> al principio, Excel sabe que debe hacer un cálculo.
+    </p>
+  </div>
+
+  <!-- FÓRMULA SUMA -->
+  <div class="formula-box">
+    <div class="formula-title">➕ SUMA</div>
+    <p style="color: var(--text-dim); margin-bottom: 15px;">
+      Suma todos los números de un rango de celdas.
+    </p>
+    <div class="formula">=SUMA(A1:A10)</div>
+    <p style="margin-top: 12px; color: var(--text-dim); font-size: 0.95em;">
+      👉 Suma todas las celdas desde A1 hasta A10
+    </p>
+  </div>
+
+  <!-- FÓRMULA PROMEDIO -->
+  <div class="formula-box">
+    <div class="formula-title">📊 PROMEDIO</div>
+    <p style="color: var(--text-dim); margin-bottom: 15px;">
+      Calcula el promedio (media) de un grupo de números.
+    </p>
+    <div class="formula">=PROMEDIO(C2:C20)</div>
+    <p style="margin-top: 12px; color: var(--text-dim); font-size: 0.95em;">
+      👉 Calcula el promedio de las celdas C2 hasta C20
+    </p>
+  </div>
+
+  <!-- FÓRMULA MAX -->
+  <div class="formula-box">
+    <div class="formula-title">⬆️ MAX (Máximo)</div>
+    <p style="color: var(--text-dim); margin-bottom: 15px;">
+      Encuentra el número más grande de un grupo.
+    </p>
+    <div class="formula">=MAX(D1:D50)</div>
+    <p style="margin-top: 12px; color: var(--text-dim); font-size: 0.95em;">
+      👉 Encuentra el valor máximo entre D1 y D50
+    </p>
+  </div>
+
+  <!-- FÓRMULA MIN -->
+  <div class="formula-box">
+    <div class="formula-title">⬇️ MIN (Mínimo)</div>
+    <p style="color: var(--text-dim); margin-bottom: 15px;">
+      Encuentra el número más pequeño de un grupo.
+    </p>
+    <div class="formula">=MIN(B5:B30)</div>
+    <p style="margin-top: 12px; color: var(--text-dim); font-size: 0.95em;">
+      👉 Encuentra el valor mínimo entre B5 y B30
+    </p>
+  </div>
+</div>
+
+<!-- EJEMPLO PRÁCTICO ACPI -->
+<div class="section">
+  <div class="section-title">🔧 Ejemplo Práctico: ACPI</div>
+
+  <div class="ejemplo">
+    <div class="ejemplo-titulo">🌡️ Registro de Temperaturas de un Invernadero</div>
+    <div class="excel-grid">
+      <table class="excel-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>1</th>
+            <td>Hora</td>
+            <td>Temperatura (°C)</td>
+            <td>Humedad (%)</td>
+          </tr>
+          <tr>
+            <th>2</th>
+            <td>08:00</td>
+            <td>18.5</td>
+            <td>72</td>
+          </tr>
+          <tr>
+            <th>3</th>
+            <td>10:00</td>
+            <td>21.3</td>
+            <td>68</td>
+          </tr>
+          <tr>
+            <th>4</th>
+            <td>12:00</td>
+            <td>24.8</td>
+            <td>65</td>
+          </tr>
+          <tr>
+            <th>5</th>
+            <td>14:00</td>
+            <td>26.2</td>
+            <td>62</td>
+          </tr>
+          <tr>
+            <th>6</th>
+            <td>16:00</td>
+            <td>23.1</td>
+            <td>64</td>
+          </tr>
+          <tr style="background: rgba(16, 185, 129, 0.2);">
+            <th>7</th>
+            <td><strong>Promedio:</strong></td>
+            <td>=PROMEDIO(B2:B6)</td>
+            <td>=PROMEDIO(C2:C6)</td>
+          </tr>
+          <tr style="background: rgba(16, 185, 129, 0.2);">
+            <th>8</th>
+            <td><strong>Máxima:</strong></td>
+            <td>=MAX(B2:B6)</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 15px; color: var(--text-dim);">
+      ✅ La celda <strong>B7</strong> calcularía automáticamente: <strong>22.78°C</strong> (promedio)<br>
+      ✅ La celda <strong>B8</strong> mostraría: <strong>26.2°C</strong> (temperatura máxima)
+    </p>
+  </div>
+</div>
+
+<!-- EJEMPLO PRÁCTICO MMO -->
+<div class="section">
+  <div class="section-title">🏗️ Ejemplo Práctico: MMO</div>
+
+  <div class="ejemplo">
+    <div class="ejemplo-titulo">🧱 Presupuesto de Materiales para una Casa</div>
+    <div class="excel-grid">
+      <table class="excel-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>1</th>
+            <td>Material</td>
+            <td>Cantidad</td>
+            <td>Precio Unit.</td>
+            <td>Subtotal</td>
+          </tr>
+          <tr>
+            <th>2</th>
+            <td>Cemento (bolsa)</td>
+            <td>50</td>
+            <td>8500</td>
+            <td>=B2*C2</td>
+          </tr>
+          <tr>
+            <th>3</th>
+            <td>Arena (m³)</td>
+            <td>10</td>
+            <td>15000</td>
+            <td>=B3*C3</td>
+          </tr>
+          <tr>
+            <th>4</th>
+            <td>Ladrillo (millares)</td>
+            <td>15</td>
+            <td>45000</td>
+            <td>=B4*C4</td>
+          </tr>
+          <tr>
+            <th>5</th>
+            <td>Hierro (kg)</td>
+            <td>500</td>
+            <td>1200</td>
+            <td>=B5*C5</td>
+          </tr>
+          <tr style="background: rgba(16, 185, 129, 0.2);">
+            <th>6</th>
+            <td colspan="3"><strong>TOTAL:</strong></td>
+            <td>=SUMA(D2:D5)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 15px; color: var(--text-dim);">
+      ✅ Excel calcularía automáticamente:<br>
+      • D2: 50 × 8500 = <strong>$425.000</strong><br>
+      • D3: 10 × 15000 = <strong>$150.000</strong><br>
+      • D6 (TOTAL): <strong>$1.650.000</strong>
+    </p>
+  </div>
+</div>
+
+<!-- OPERACIONES BÁSICAS -->
+<div class="section">
+  <div class="section-title">➗ Operaciones Matemáticas Básicas</div>
+
+  <div class="glosario">
+    <div class="glosario-item">
+      <div class="glosario-term">➕ Suma: =A1+A2</div>
+      <div class="glosario-def">Suma el valor de A1 más el valor de A2</div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">➖ Resta: =A1-A2</div>
+      <div class="glosario-def">Resta el valor de A2 al valor de A1</div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">✖️ Multiplicación: =A1*A2</div>
+      <div class="glosario-def">Multiplica A1 por A2 (se usa el asterisco *)</div>
+    </div>
+
+    <div class="glosario-item">
+      <div class="glosario-term">➗ División: =A1/A2</div>
+      <div class="glosario-def">Divide A1 entre A2 (se usa la barra /)</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">💡 Importante</div>
+    <p style="color: var(--text-dim);">
+      En Excel NO se usan los símbolos × (por) ni ÷ (dividido). Se usan <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">*</code> para multiplicar y <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px;">/</code> para dividir.
+    </p>
+  </div>
+</div>
+
+<!-- VENTAJAS DE EXCEL -->
+<div class="section">
+  <div class="section-title">⭐ ¿Por qué Excel es tan importante?</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">✅ Ventajas</div>
+      <ul>
+        <li>Cálculos automáticos (no hace falta calculadora)</li>
+        <li>Actualización en tiempo real (cambias un dato y todo se recalcula)</li>
+        <li>Organización de grandes cantidades de datos</li>
+        <li>Creación de gráficos visuales</li>
+        <li>Fácil de compartir y modificar</li>
+        <li>Se usa en TODAS las industrias</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌍 ¿Dónde se usa?</div>
+      <ul>
+        <li>Empresas (finanzas, ventas, inventarios)</li>
+        <li>Ingeniería (cálculos técnicos, simulaciones)</li>
+        <li>Construcción (presupuestos, planillas de obra)</li>
+        <li>Ciencia (análisis de datos experimentales)</li>
+        <li>Educación (notas, asistencias, estadísticas)</li>
+        <li>Proyectos personales (gastos, ahorros)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PRÓXIMOS PASOS -->
+<div class="section">
+  <div class="section-title">🚀 Próximos Pasos</div>
+
+  <div class="intro-box">
+    En las próximas clases vamos a trabajar <strong>directamente en Excel</strong> para:
+  </div>
+
+  <div style="margin: 20px 0;">
+    <div style="background: var(--surface-2); padding: 20px; border-radius: 12px; margin: 15px 0;">
+      <strong style="color: var(--primary); font-size: 1.1em;">📝 Clase Práctica 1:</strong>
+      <p style="color: var(--text-dim); margin-top: 10px;">
+        Crear nuestra primera planilla, escribir datos, formatear celdas y usar fórmulas básicas.
+      </p>
+    </div>
+
+    <div style="background: var(--surface-2); padding: 20px; border-radius: 12px; margin: 15px 0;">
+      <strong style="color: var(--primary); font-size: 1.1em;">📊 Clase Práctica 2:</strong>
+      <p style="color: var(--text-dim); margin-top: 10px;">
+        Crear gráficos a partir de datos (barras, líneas, tortas).
+      </p>
+    </div>
+
+    <div style="background: var(--surface-2); padding: 20px; border-radius: 12px; margin: 15px 0;">
+      <strong style="color: var(--primary); font-size: 1.1em;">🔧 Proyecto Integrador:</strong>
+      <p style="color: var(--text-dim); margin-top: 10px;">
+        Crear un presupuesto técnico completo (ACPI o MMO) usando todo lo aprendido.
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Pablo Limardo · Departamento ACPI · Ciclo 2026</strong><br>
+  Material de Estudio · Informática Aplicada 2° Año 2° División
+</footer>
+
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'light';
+  
+  if (isDark) {
+    html.removeAttribute('data-theme');
+    btn.textContent = '☀️ Claro';
+    localStorage.setItem('theme_excel_intro', 'dark');
+  } else {
+    html.setAttribute('data-theme', 'light');
+    btn.textContent = '🌙 Oscuro';
+    localStorage.setItem('theme_excel_intro', 'light');
+  }
+}
+
+if (localStorage.getItem('theme_excel_intro') === 'light') {
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.getElementById('themeBtn').textContent = '🌙 Oscuro';
+}
+</script>
+
+</body>
+</html>
